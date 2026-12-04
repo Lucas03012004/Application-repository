@@ -30,3 +30,7 @@ jobs:
       - name: Verify web Docker image build
         working-directory: web
         run: docker build -t cleandrop-web:ci-test .
+
+      - name: Verify worker Docker image build
+        working-directory: worker
+        run: docker build -t cleandrop-worker:ci-test .
