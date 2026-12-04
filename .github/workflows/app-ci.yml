@@ -1,0 +1,32 @@
+name: Application CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  test-and-build:
+    name: Pytest & Docker Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        working-directory: web
+        run: pip install -r requirements.txt
+
+      - name: Run unit tests (pytest)
+        working-directory: web
+        run: pytest -v
+
+      - name: Verify web Docker image build
+        working-directory: web
+        run: docker build -t cleandrop-web:ci-test .
